@@ -960,6 +960,7 @@ form.add .btn{min-height:48px;padding:10px 18px}
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>(function(){var s=(location.hash||"").slice(1).toLowerCase();if(["jay","chelsea","kathleen","didier"].indexOf(s)>=0){var l=document.querySelector('link[rel="manifest"]');if(l)l.href="manifest-"+s+".webmanifest";}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -2819,6 +2820,7 @@ Object.assign(ACT,{
 });
 
 /* ================= v4 actions: identity, wall, guide, film ================= */
+function syncManifest(){if(ME<0)return;const l=document.querySelector('link[rel="manifest"]');if(l&&WEBCFG)l.href="manifest-"+SLUG[ME]+".webmanifest";}
 function propsToday(){const d=new Date(Date.now()+PARIS_OFF).toISOString().slice(0,10);return W[ME].posts.filter(function(p){return p.k==="h"&&!p.del&&new Date(p.t+PARIS_OFF).toISOString().slice(0,10)===d;}).length;}
 function setInput(id,v){const e=$(id);if(e)e.value=v;U.keep[id]=v;}
 function num(v){const x=parseFloat(String(v||"").replace(",",".").replace(/[^\d.]/g,""));return isFinite(x)?x:null;}
@@ -2836,7 +2838,7 @@ Object.assign(ACT,{
   const i=+b.dataset.i,first=ME<0;
   if(first){ME=i;lsSet("paq4-me",String(i));loadMyWall();if(DB){try{wref=DB.doc("wall/"+SLUG[ME]);}catch(e){}queueW(300);}buildNav();}
   else setMe(i);
-  U.kf.by=ME;hideOv("who");sfx.ok();render(true);window.scrollTo(0,0);
+  U.kf.by=ME;syncManifest();hideOv("who");sfx.ok();render(true);window.scrollTo(0,0);
   if(!lsGet("paq4-onb-"+SLUG[ME])){U.ob=0;U.obPrev=0;renderOnb();showOv("onb");}
   else toast("This is "+nmRaw(ME)+"'s phone");
  },
@@ -3120,13 +3122,13 @@ setInterval(function(){
     else{const L=tLeft(t-Date.now());c.querySelectorAll("b[data-k]").forEach(function(b){const v=pad(L[b.dataset.k]);if(b.textContent!==v){b.textContent=v;if(!reduced){b.classList.remove("tk");void b.offsetWidth;b.classList.add("tk");}}});}}
   const pc=$("pclock");if(pc)pc.textContent=parisHM();
 },1000);
-function route(){const h=hashMe();if(h>=0&&h!==ME){if(U.game)closeSheet();setMe(h);U.kf.by=ME;hideOv("who");render(true);window.scrollTo(0,0);if(!lsGet("paq4-onb-"+SLUG[ME])){U.ob=0;U.obPrev=0;renderOnb();showOv("onb");}}}
+function route(){const h=hashMe();if(h>=0&&h!==ME){if(U.game)closeSheet();setMe(h);U.kf.by=ME;syncManifest();hideOv("who");render(true);window.scrollTo(0,0);if(!lsGet("paq4-onb-"+SLUG[ME])){U.ob=0;U.obPrev=0;renderOnb();showOv("onb");}}}
 window.addEventListener("hashchange",route);
 
 /* ================= start ================= */
 U.day=tripDay();
 loadMe();
-if(ME>=0){loadMyWall();U.kf.by=ME;}
+if(ME>=0){loadMyWall();U.kf.by=ME;syncManifest();}
 buildNav();
 render(true);
 if(ME<0){renderWho();showOv("who");}
